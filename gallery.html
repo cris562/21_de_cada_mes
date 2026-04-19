@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Galería 🤍 Cristhian &amp; Paola</title>
+  <meta name="description" content="Todos nuestros momentos vividos juntos — Cristhian y Paola." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─────────────────────────────
+       RESET & BASE
+    ───────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --wine:       #6b0f2b;
+      --wine-deep:  #3e0717;
+      --wine-mid:   #8b1a3a;
+      --rose:       #c4547e;
+      --rose-light: #e8a0bc;
+      --purple:     #6e3b7c;
+      --purple-lt:  #b07cbe;
+      --black:      #0d0006;
+      --white:      #ffffff;
+      --gold:       #c9a85c;
+      --gold-lt:    #ead19a;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --shadow: 0 10px 40px rgba(0,0,0,0.5);
+      --glow:   0 0 30px rgba(196,84,126,0.25);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 40% at 30% 0%,  rgba(107,15,43,0.8) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 45% at 80% 100%, rgba(110,59,124,0.6) 0%, transparent 55%),
+        linear-gradient(170deg, #1a0010 0%, #0d0006 50%, #100015 100%);
+      z-index: -1;
+    }
+
+    /* ─────────────────────────────
+       TOP NAV
+    ───────────────────────────── */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.5rem;
+      background: rgba(13,0,6,0.8);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(201,168,92,0.15);
+    }
+    .nav-back {
+      display: inline-flex; align-items:center; gap:0.4rem;
+      font-size:0.88rem; color:rgba(255,255,255,0.65);
+      text-decoration:none; font-weight:600; transition:color 0.2s;
+    }
+    .nav-back:hover { color: var(--rose-light); }
+    .nav-brand { font-family:'Dancing Script',cursive; font-size:1.3rem; color:var(--gold-lt); }
+    .nav-letter {
+      display: inline-flex; align-items:center; gap:0.4rem;
+      font-size:0.85rem; color:rgba(255,255,255,0.65);
+      text-decoration:none; font-weight:600; transition:color 0.2s;
+    }
+    .nav-letter:hover { color: var(--rose-light); }
+
+    /* ─────────────────────────────
+       HERO HEADER
+    ───────────────────────────── */
+    .gallery-hero {
+      text-align: center;
+      padding: 3.5rem 1.25rem 2rem;
+    }
+    .gallery-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .gallery-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.5rem, 7vw, 4.2rem);
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      line-height: 1.1;
+    }
+    .gallery-sub {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.45);
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+    .gallery-count {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      color: var(--rose-light);
+      padding: 0.3rem 1rem;
+      border: 1px solid rgba(196,84,126,0.3);
+      border-radius: 100px;
+      margin-top: 0.6rem;
+    }
+
+    /* ─────────────────────────────
+       PHOTO GRID (Masonry-style)
+    ───────────────────────────── */
+    .grid-wrap {
+      max-width: 1080px;
+      margin: 2.5rem auto;
+      padding: 0 1rem;
+      columns: 3 220px;
+      column-gap: 0.9rem;
+    }
+
+    @media (max-width: 480px) {
+      .grid-wrap { columns: 2 140px; column-gap: 0.6rem; }
+    }
+
+    /* ─────────────────────────────
+       PHOTO CARD
+    ───────────────────────────── */
+    .photo-card {
+      break-inside: avoid;
+      margin-bottom: 0.9rem;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      background: rgba(107,15,43,0.3);
+      border: 1px solid rgba(201,168,92,0.12);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .photo-card:hover {
+      transform: scale(1.02) translateY(-3px);
+      box-shadow: var(--shadow), var(--glow);
+      border-color: rgba(201,168,92,0.3);
+    }
+
+    .photo-card img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .photo-card:hover img { transform: scale(1.04); }
+
+    /* Overlay with caption */
+    .photo-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(62,7,23,0.92) 0%, rgba(62,7,23,0.5) 60%, transparent 100%);
+      padding: 1.5rem 0.9rem 0.85rem;
+      transform: translateY(4px);
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .photo-card:hover .photo-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .caption-num {
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .caption-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.05rem;
+      color: var(--white);
+      line-height: 1.35;
+    }
+
+    /* Always-visible small number badge */
+    .photo-num {
+      position: absolute;
+      top: 0.6rem;
+      left: 0.6rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(62,7,23,0.75);
+      border: 1px solid rgba(201,168,92,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--gold-lt);
+      backdrop-filter: blur(4px);
+    }
+
+    /* ─────────────────────────────
+       LIGHTBOX
+    ───────────────────────────── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0,0,0,0.93);
+      backdrop-filter: blur(10px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .lightbox.active { display: flex; }
+
+    .lb-img-wrap {
+      max-width: 92vw;
+      max-height: 78vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: var(--r-md);
+      box-shadow: 0 0 80px rgba(107,15,43,0.6), 0 0 160px rgba(110,59,124,0.3);
+      object-fit: contain;
+      transition: opacity 0.2s ease;
+    }
+
+    .lb-caption {
+      margin-top: 1rem;
+      text-align: center;
+    }
+    .lb-caption-num {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .lb-caption-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      color: rgba(255,255,255,0.9);
+    }
+    .lb-counter {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.35);
+      margin-top: 0.4rem;
+      letter-spacing: 2px;
+    }
+
+    /* Lightbox buttons */
+    .lb-close {
+      position: fixed;
+      top: 1rem; right: 1rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      width: 44px; height: 44px;
+      display: flex; align-items:center; justify-content:center;
+      font-size: 1.2rem;
+      color: var(--white);
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s;
+    }
+    .lb-close:hover { background: rgba(255,255,255,0.2); }
+
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(107,15,43,0.6);
+      border: 1px solid rgba(201,168,92,0.25);
+      border-radius: 50%;
+      width: 50px; height: 50px;
+      display: flex; align-items:center; justify-content:center;
+      font-size: 1.6rem;
+      color: var(--white);
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s, transform 0.2s;
+      z-index: 1001;
+    }
+    .lb-nav:hover { background: rgba(107,15,43,0.9); }
+    .lb-prev { left: 0.8rem; }
+    .lb-next { right: 0.8rem; }
+    .lb-prev:hover { transform: translateY(-50%) translateX(-2px); }
+    .lb-next:hover { transform: translateY(-50%) translateX(2px); }
+
+    /* ─────────────────────────────
+       FOOTER
+    ───────────────────────────── */
+    .gallery-footer {
+      text-align: center;
+      padding: 3rem 1rem 4rem;
+      border-top: 1px solid rgba(201,168,92,0.1);
+      margin-top: 1rem;
+    }
+    .footer-heart { font-size: 2rem; display: block; margin-bottom: 0.8rem; }
+    .footer-names {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .footer-small {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 2px;
+    }
+
+    /* ─────────────────────────────
+       SCROLL REVEAL
+    ───────────────────────────── */
+    .photo-card {
+      opacity: 0;
+      transform: translateY(24px);
+      /* Only animate opacity + translateY for the reveal */
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .photo-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      /* Re-enable hover transitions only after card is revealed */
+      transition: opacity 0.55s ease, transform 0.55s ease,
+                  box-shadow 0.3s ease;
+    }
+    .photo-card.visible:hover {
+      transform: scale(1.025) translateY(-4px) !important;
+      box-shadow: var(--shadow), var(--glow);
+      border-color: rgba(201,168,92,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav">
+    <a href="index.html" class="nav-back">← Inicio</a>
+    <span class="nav-brand">Cristhian &amp; Paola</span>
+    <a href="letter.html" class="nav-letter">Nuestra historia 🤍</a>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="gallery-hero">
+    <span class="gallery-eyebrow">📸 Álbum de recuerdos</span>
+    <h1 class="gallery-title">Todos nuestros momentos</h1>
+    <p class="gallery-sub">Cada foto guarda un pedacito de nuestro amor</p>
+    <span class="gallery-count">27 recuerdos · 21 Oct. 2025 – 21 Abr. 2026</span>
+  </header>
+
+  <!-- Photo Grid -->
+  <main class="grid-wrap" id="photoGrid" role="list">
+
+    <!-- 27 photos with their individual captions -->
+    <div class="photo-card" role="listitem" data-index="0">
+      <div class="photo-num">1</div>
+      <img src="1.jpeg" alt="Foto 1 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 01</span>
+        <span class="caption-text">El principio de nuestra historia más bonita 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="1">
+      <div class="photo-num">2</div>
+      <img src="2.jpeg" alt="Foto 2 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 02</span>
+        <span class="caption-text">Contigo, cada instante se convierte en mi favorito 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="2">
+      <div class="photo-num">3</div>
+      <img src="3.jpeg" alt="Foto 3 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 03</span>
+        <span class="caption-text">Pasar el tiempo contigo es mi plan favorito siempre 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="3">
+      <div class="photo-num">4</div>
+      <img src="4.jpeg" alt="Foto 4 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 04</span>
+        <span class="caption-text">Tu presencia es la mejor compañía del mundo 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="4">
+      <div class="photo-num">5</div>
+      <img src="5.jpeg" alt="Foto 5 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 05</span>
+        <span class="caption-text">Cada momento a tu lado es un regalo que atesoro 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="5">
+      <div class="photo-num">6</div>
+      <img src="6.jpeg" alt="Foto 6 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 06</span>
+        <span class="caption-text">Juntos, hasta el silencio se siente bonito 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="6">
+      <div class="photo-num">7</div>
+      <img src="7.jpeg" alt="Foto 7 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 07</span>
+        <span class="caption-text">Eres la razón por la que los días brillan más 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="7">
+      <div class="photo-num">8</div>
+      <img src="8.jpeg" alt="Foto 8 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 08</span>
+        <span class="caption-text">Me encanta la vida cuando estás tú en ella 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="8">
+      <div class="photo-num">9</div>
+      <img src="9.jpeg" alt="Foto 9 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 09</span>
+        <span class="caption-text">Contigo aprendo que la felicidad está en lo cotidiano 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="9">
+      <div class="photo-num">10</div>
+      <img src="10.jpeg" alt="Foto 10 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 10</span>
+        <span class="caption-text">Cada foto contigo es una página de mi historia favorita 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="10">
+      <div class="photo-num">11</div>
+      <img src="11.jpeg" alt="Foto 11 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 11</span>
+        <span class="caption-text">Tu risa es el sonido más bonito de mi mundo 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="11">
+      <div class="photo-num">12</div>
+      <img src="12.jpeg" alt="Foto 12 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 12</span>
+        <span class="caption-text">Que lindo es compartir el tiempo con quien más quieres 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="12">
+      <div class="photo-num">13</div>
+      <img src="13.jpeg" alt="Foto 13 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 13</span>
+        <span class="caption-text">Aquí guardamos un pedacito de nuestro amor 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="13">
+      <div class="photo-num">14</div>
+      <img src="14.jpeg" alt="Foto 14 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 14</span>
+        <span class="caption-text">Eres mi "quiero hacer esto contigo" en todo momento 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="14">
+      <div class="photo-num">15</div>
+      <img src="15.jpeg" alt="Foto 15 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 15</span>
+        <span class="caption-text">Nada se compara a estos momentos que hemos vivido 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="15">
+      <div class="photo-num">16</div>
+      <img src="16.jpeg" alt="Foto 16 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 16</span>
+        <span class="caption-text">Cada día contigo es una razón para sonreír 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="16">
+      <div class="photo-num">17</div>
+      <img src="17.jpeg" alt="Foto 17 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 17</span>
+        <span class="caption-text">Me alegra el corazón saber que eres mía y yo tuyo 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="17">
+      <div class="photo-num">18</div>
+      <img src="18.jpeg" alt="Foto 18 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 18</span>
+        <span class="caption-text">El tiempo pasa rápido cuando estoy contigo, y lo agradezco 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="18">
+      <div class="photo-num">19</div>
+      <img src="19.jpeg" alt="Foto 19 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 19</span>
+        <span class="caption-text">Eres la persona con quien quiero seguir creando recuerdos 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="19">
+      <div class="photo-num">20</div>
+      <img src="20.jpeg" alt="Foto 20 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 20</span>
+        <span class="caption-text">Contigo lo ordinario se vuelve extraordinario 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="20">
+      <div class="photo-num">21</div>
+      <img src="21.jpeg" alt="Foto 21 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 21</span>
+        <span class="caption-text">Tu compañía es el mejor lugar del mundo para mí 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="21">
+      <div class="photo-num">22</div>
+      <img src="22.jpeg" alt="Foto 22 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 22</span>
+        <span class="caption-text">Mirarte es mi actividad favorita, siempre 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="22">
+      <div class="photo-num">23</div>
+      <img src="23.jpeg" alt="Foto 23 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 23</span>
+        <span class="caption-text">Este momento lo guardo en mi corazón para siempre 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="23">
+      <div class="photo-num">24</div>
+      <img src="24.jpeg" alt="Foto 24 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 24</span>
+        <span class="caption-text">Qué lindo es crecer juntos, paso a paso 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="24">
+      <div class="photo-num">25</div>
+      <img src="25.jpeg" alt="Foto 25 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 25</span>
+        <span class="caption-text">Eres mi persona favorita en todo el universo 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="25">
+      <div class="photo-num">26</div>
+      <img src="26.jpeg" alt="Foto 26 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 26</span>
+        <span class="caption-text">Cada semana que pasa te quiero más, no hay forma de evitarlo 🤍</span>
+      </div>
+    </div>
+
+    <div class="photo-card" role="listitem" data-index="26">
+      <div class="photo-num">27</div>
+      <img src="27.jpeg" alt="Foto 27 - Cristhian y Paola" loading="lazy" />
+      <div class="photo-caption">
+        <span class="caption-num">Recuerdo 27</span>
+        <span class="caption-text">La foto más reciente de los que serán miles 🤍</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="gallery-footer">
+    <span class="footer-heart">🤍</span>
+    <p class="footer-names">Cristhian &amp; Paola</p>
+    <p class="footer-small">6 meses · 21 Oct. 2025 – 21 Abr. 2026 · y los que vienen</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Foto ampliada" aria-modal="true">
+    <button class="lb-close" id="lbClose" aria-label="Cerrar">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
+    <div class="lb-img-wrap">
+      <img class="lb-img" id="lbImg" src="" alt="" />
+    </div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente">›</button>
+    <div class="lb-caption">
+      <span class="lb-caption-num" id="lbNum"></span>
+      <span class="lb-caption-text" id="lbText"></span>
+      <span class="lb-counter" id="lbCounter"></span>
+    </div>
+  </div>
+
+  <script>
+    // ── Photo data ──
+    const photos = [
+      { src:'1.jpeg',  caption:'El principio de nuestra historia más bonita 🤍' },
+      { src:'2.jpeg',  caption:'Contigo, cada instante se convierte en mi favorito 🤍' },
+      { src:'3.jpeg',  caption:'Pasar el tiempo contigo es mi plan favorito siempre 🤍' },
+      { src:'4.jpeg',  caption:'Tu presencia es la mejor compañía del mundo 🤍' },
+      { src:'5.jpeg',  caption:'Cada momento a tu lado es un regalo que atesoro 🤍' },
+      { src:'6.jpeg',  caption:'Juntos, hasta el silencio se siente bonito 🤍' },
+      { src:'7.jpeg',  caption:'Eres la razón por la que los días brillan más 🤍' },
+      { src:'8.jpeg',  caption:'Me encanta la vida cuando estás tú en ella 🤍' },
+      { src:'9.jpeg',  caption:'Contigo aprendo que la felicidad está en lo cotidiano 🤍' },
+      { src:'10.jpeg', caption:'Cada foto contigo es una página de mi historia favorita 🤍' },
+      { src:'11.jpeg', caption:'Tu risa es el sonido más bonito de mi mundo 🤍' },
+      { src:'12.jpeg', caption:'Que lindo es compartir el tiempo con quien más quieres 🤍' },
+      { src:'13.jpeg', caption:'Aquí guardamos un pedacito de nuestro amor 🤍' },
+      { src:'14.jpeg', caption:'Eres mi "quiero hacer esto contigo" en todo momento 🤍' },
+      { src:'15.jpeg', caption:'Nada se compara a estos momentos que hemos vivido 🤍' },
+      { src:'16.jpeg', caption:'Cada día contigo es una razón para sonreír 🤍' },
+      { src:'17.jpeg', caption:'Me alegra el corazón saber que eres mía y yo tuyo 🤍' },
+      { src:'18.jpeg', caption:'El tiempo pasa rápido cuando estoy contigo, y lo agradezco 🤍' },
+      { src:'19.jpeg', caption:'Eres la persona con quien quiero seguir creando recuerdos 🤍' },
+      { src:'20.jpeg', caption:'Contigo lo ordinario se vuelve extraordinario 🤍' },
+      { src:'21.jpeg', caption:'Tu compañía es el mejor lugar del mundo para mí 🤍' },
+      { src:'22.jpeg', caption:'Mirarte es mi actividad favorita, siempre 🤍' },
+      { src:'23.jpeg', caption:'Este momento lo guardo en mi corazón para siempre 🤍' },
+      { src:'24.jpeg', caption:'Qué lindo es crecer juntos, paso a paso 🤍' },
+      { src:'25.jpeg', caption:'Eres mi persona favorita en todo el universo 🤍' },
+      { src:'26.jpeg', caption:'Cada semana que pasa te quiero más, no hay forma de evitarlo 🤍' },
+      { src:'27.jpeg', caption:'La foto más reciente de los que serán miles 🤍' },
+    ];
+
+    let current = 0;
+
+    // ── Scroll reveal ──
+    const cards = document.querySelectorAll('.photo-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const delay = parseInt(entry.target.dataset.revealDelay, 10) || 0;
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+
+    cards.forEach((card, i) => {
+      card.dataset.revealDelay = (i % 5) * 70; // stagger max 280ms
+      observer.observe(card);
+      card.addEventListener('click', () => openLightbox(i));
+    });
+
+    // Safety: if page is already scrolled / cards in view, reveal immediately
+    setTimeout(() => {
+      cards.forEach(card => {
+        if (!card.classList.contains('visible')) {
+          const rect = card.getBoundingClientRect();
+          if (rect.top < window.innerHeight) {
+            card.classList.add('visible');
+          }
+        }
+      });
+    }, 600);
+
+    // ── Lightbox ──
+    const lb     = document.getElementById('lightbox');
+    const lbImg  = document.getElementById('lbImg');
+    const lbNum  = document.getElementById('lbNum');
+    const lbText = document.getElementById('lbText');
+    const lbCnt  = document.getElementById('lbCounter');
+
+    function openLightbox(index) {
+      current = index;
+      showPhoto();
+      lb.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      lbImg.focus();
+    }
+
+    function closeLightbox() {
+      lb.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function showPhoto() {
+      const p = photos[current];
+      lbImg.style.opacity = '0';
+      setTimeout(() => {
+        lbImg.src = p.src;
+        lbImg.alt = `Recuerdo ${current + 1}`;
+        lbNum.textContent  = `Recuerdo ${String(current + 1).padStart(2,'0')}`;
+        lbText.textContent = p.caption;
+        lbCnt.textContent  = `${current + 1} / ${photos.length}`;
+        lbImg.style.opacity = '1';
+      }, 150);
+    }
+
+    function goPrev() { current = (current - 1 + photos.length) % photos.length; showPhoto(); }
+    function goNext() { current = (current + 1) % photos.length; showPhoto(); }
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbPrev').addEventListener('click', goPrev);
+    document.getElementById('lbNext').addEventListener('click', goNext);
+
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('active')) return;
+      if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goPrev();
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown')  goNext();
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Touch swipe
+    let tx = null;
+    lb.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive:true });
+    lb.addEventListener('touchend',   (e) => {
+      if (tx === null) return;
+      const dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 45) { dx < 0 ? goNext() : goPrev(); }
+      tx = null;
+    });
+
+    lbImg.style.transition = 'opacity 0.18s ease';
+  </script>
+</body>
+</html>

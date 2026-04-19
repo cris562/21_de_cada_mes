@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Historia 🤍 Cristhian &amp; Paola</title>
+  <meta name="description" content="Una carta de amor de Cristhian para Paola, en su sexto mes juntos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─────────────────────────────
+       RESET & BASE
+    ───────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --wine:       #6b0f2b;
+      --wine-deep:  #3e0717;
+      --wine-mid:   #8b1a3a;
+      --rose:       #c4547e;
+      --rose-light: #e8a0bc;
+      --pink-soft:  #f9eaf0;
+      --purple:     #6e3b7c;
+      --purple-lt:  #b07cbe;
+      --black:      #0d0006;
+      --white:      #ffffff;
+      --cream:      #fdf6f9;
+      --paper:      #fff8fc;
+      --gold:       #c9a85c;
+      --gold-lt:    #ead19a;
+      --ink:        #2a0015;
+      --ink-mid:    #5a1a35;
+      --ink-light:  #9e5070;
+      --r-lg: 24px;
+      --r-md: 16px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─────────────────────────────
+       GLOBAL BG
+    ───────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 20% 0%,   rgba(107,15,43,0.9) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 85% 100%, rgba(110,59,124,0.7) 0%, transparent 60%),
+        linear-gradient(170deg, #1a0010 0%, #0d0006 50%, #100015 100%);
+      z-index: -1;
+    }
+
+    /* ─────────────────────────────
+       FLOATING HEARTS
+    ───────────────────────────── */
+    .float-hearts { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .fh {
+      position: absolute;
+      opacity: 0;
+      animation: floatUp var(--dur,12s) linear var(--delay,0s) infinite;
+      left: var(--lx,50%);
+      font-size: var(--fs,1rem);
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(-10deg); opacity:0; }
+      8%   { opacity: 0.15; }
+      92%  { opacity: 0.1; }
+      100% { transform: translateY(-8vh) rotate(10deg); opacity:0; }
+    }
+
+    /* ─────────────────────────────
+       TOP NAV
+    ───────────────────────────── */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.5rem;
+      background: rgba(13,0,6,0.75);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(201,168,92,0.15);
+    }
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--rose-light); }
+    .nav-brand {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      color: var(--gold-lt);
+    }
+    .nav-gallery {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-gallery:hover { color: var(--rose-light); }
+
+    /* ─────────────────────────────
+       SECTION WRAPPER
+    ───────────────────────────── */
+    .content-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─────────────────────────────
+       SECTION HEADER
+    ───────────────────────────── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      display: block;
+      margin-bottom: 0.9rem;
+    }
+    .section-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 0.6rem;
+    }
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      margin: 0.8rem auto;
+      opacity: 0.5;
+    }
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      max-width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+    .section-divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
+
+    /* ─────────────────────────────
+       ELEGANT PAPER CARD
+    ───────────────────────────── */
+    .paper-card {
+      background: var(--paper);
+      border-radius: var(--r-lg);
+      padding: 3.5rem 3rem 3rem;
+      position: relative;
+      box-shadow:
+        0 2px 0   rgba(201,168,92,0.5),   /* top gold line */
+        0 0 0 1px rgba(201,168,92,0.25),  /* border */
+        0 25px 80px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+      overflow: visible;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Subtle paper texture lines */
+    .paper-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--r-lg);
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 27px,
+        rgba(196,84,126,0.06) 27px,
+        rgba(196,84,126,0.06) 28px
+      );
+      pointer-events: none;
+    }
+
+    /* ── Corner ornaments ── */
+    .corner {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .corner svg { width: 100%; height: 100%; }
+    .corner-tl { top: 10px;  left: 10px; }
+    .corner-tr { top: 10px;  right: 10px;  transform: scaleX(-1); }
+    .corner-bl { bottom: 10px; left: 10px;   transform: scaleY(-1); }
+    .corner-br { bottom: 10px; right: 10px;  transform: scale(-1); }
+
+    /* ── Letter content ── */
+    .letter-date {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--ink-light);
+      margin-bottom: 2rem;
+    }
+
+    .letter-body {
+      font-family: 'Playfair Display', serif;
+      color: var(--ink);
+      line-height: 1.95;
+      font-size: clamp(0.97rem, 2vw, 1.07rem);
+      text-align: justify;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-body p { margin-bottom: 1.5rem; }
+    .letter-body p:last-child { margin-bottom: 0; }
+
+    .letter-body .saludo {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: var(--wine);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .letter-body strong { color: var(--wine-mid); font-style: italic; }
+
+    .hl-wine   { color: var(--wine); font-weight: 700; }
+    .hl-purple { color: var(--purple); font-weight: 700; }
+    .hl-rose   { color: var(--rose); font-weight: 700; }
+
+    .letter-sig {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--wine);
+      text-align: right;
+      margin-top: 2rem;
+      line-height: 1.3;
+    }
+    .letter-sig small {
+      display: block;
+      font-size: 1rem;
+      color: var(--ink-light);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    /* ─────────────────────────────
+       PAGE BREAK DIVIDER
+    ───────────────────────────── */
+    .page-break-deco {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 1.5rem 0 2.5rem;
+      opacity: 0.6;
+    }
+    .page-break-deco .pb-hearts { font-size: 1rem; letter-spacing: 6px; }
+    .page-break-deco .pb-line {
+      width: 180px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--rose-light), transparent);
+    }
+
+    /* ─────────────────────────────
+       TIMELINE MOMENTS
+    ───────────────────────────── */
+    .moments-title {
+      text-align: center;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .moments-sub {
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.45);
+      font-style: italic;
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline { position: relative; padding: 0.5rem 0; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(201,168,92,0.4), transparent);
+      transform: translateX(-50%);
+    }
+
+    .tl-item {
+      display: flex;
+      width: 100%;
+      margin-bottom: 2.2rem;
+      align-items: flex-start;
+    }
+    .tl-item.left  { flex-direction: row; }
+    .tl-item.right { flex-direction: row-reverse; }
+
+    .tl-content {
+      width: calc(50% - 30px);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,92,0.18);
+      border-radius: var(--r-md);
+      padding: 1.2rem 1.4rem;
+      backdrop-filter: blur(6px);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .tl-content:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,0.08);
+    }
+    .tl-item.left  .tl-content { text-align: right; }
+    .tl-item.right .tl-content { text-align: left; }
+
+    .tl-dot {
+      width: 60px;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 0.3rem;
+    }
+    .tl-dot span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(107,15,43,0.8);
+      border: 1.5px solid rgba(201,168,92,0.45);
+      font-size: 1rem;
+      box-shadow: 0 0 18px rgba(196,84,126,0.3);
+    }
+
+    .tl-date {
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+    .tl-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .tl-text {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+    }
+
+    /* Mobile timeline */
+    @media (max-width: 580px) {
+      .timeline::before { left: 18px; }
+      .tl-item, .tl-item.right { flex-direction: row; }
+      .tl-content { width: calc(100% - 58px); text-align: left !important; }
+      .tl-dot { width: 40px; }
+      .tl-dot span { width: 30px; height: 30px; font-size: 0.85rem; }
+    }
+
+    /* ─────────────────────────────
+       BOTTOM NAV
+    ───────────────────────────── */
+    .bottom-cta {
+      margin-top: 3rem;
+      text-align: center;
+    }
+    .bottom-cta p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+    .btn-gallery-float {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.95rem 2.2rem;
+      background: linear-gradient(135deg, var(--wine) 0%, var(--rose) 60%, var(--purple) 100%);
+      color: var(--white);
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 8px 32px rgba(107,15,43,0.5);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .btn-gallery-float:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 48px rgba(107,15,43,0.7);
+    }
+
+    /* ─── Paper card mobile ─── */
+    @media (max-width: 520px) {
+      .paper-card { padding: 2.5rem 1.4rem 2rem; }
+      .corner { width: 50px; height: 50px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts -->
+  <div class="float-hearts" aria-hidden="true">
+    <span class="fh" style="--lx:5%;  --dur:16s; --delay:0s;   --fs:0.9rem;">🤍</span>
+    <span class="fh" style="--lx:20%; --dur:12s; --delay:4s;   --fs:0.7rem;">🤍</span>
+    <span class="fh" style="--lx:38%; --dur:19s; --delay:1.5s; --fs:1.1rem;">🤍</span>
+    <span class="fh" style="--lx:55%; --dur:14s; --delay:7s;   --fs:0.8rem;">🤍</span>
+    <span class="fh" style="--lx:70%; --dur:17s; --delay:3s;   --fs:1.2rem;">🤍</span>
+    <span class="fh" style="--lx:88%; --dur:11s; --delay:5.5s; --fs:0.65rem;">🤍</span>
+  </div>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav">
+    <a href="index.html" class="nav-back">← Inicio</a>
+    <span class="nav-brand">Cristhian &amp; Paola</span>
+    <a href="gallery.html" class="nav-gallery">Fotos 📸</a>
+  </nav>
+
+  <div class="content-wrap">
+
+    <!-- Section header -->
+    <header class="section-header">
+      <span class="section-eyebrow">✦ 6 meses de amor ✦</span>
+      <h1 class="section-title">Nuestra Historia</h1>
+      <div class="section-divider"><span>🤍</span></div>
+    </header>
+
+    <!-- ══════════════════════════════════
+         CARTA — PÁGINA 1
+    ══════════════════════════════════ -->
+    <article class="paper-card" id="carta-p1">
+
+      <!-- Corner ornaments SVG -->
+      <div class="corner corner-tl" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4 Q4 40 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M4 4 Q40 4 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M12 4 Q12 30 40 30" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <path d="M4 12 Q30 12 30 40" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <!-- Small heart -->
+          <text x="6" y="14" font-size="9" fill="#6b0f2b" opacity="0.7">🤍</text>
+          <!-- Scroll flourish top -->
+          <path d="M8 3 Q14 2 18 5 Q14 8 8 7 Q5 5 8 3Z" fill="#c9a85c" opacity="0.5"/>
+          <!-- Scroll flourish left -->
+          <path d="M3 8 Q2 14 5 18 Q8 14 7 8 Q5 5 3 8Z" fill="#c9a85c" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="corner corner-tr" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4 Q4 40 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M4 4 Q40 4 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M12 4 Q12 30 40 30" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <path d="M4 12 Q30 12 30 40" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <text x="6" y="14" font-size="9" fill="#6b0f2b" opacity="0.7">🤍</text>
+          <path d="M8 3 Q14 2 18 5 Q14 8 8 7 Q5 5 8 3Z" fill="#c9a85c" opacity="0.5"/>
+          <path d="M3 8 Q2 14 5 18 Q8 14 7 8 Q5 5 3 8Z" fill="#c9a85c" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="corner corner-bl" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4 Q4 40 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M4 4 Q40 4 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M12 4 Q12 30 40 30" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <path d="M4 12 Q30 12 30 40" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <text x="6" y="14" font-size="9" fill="#6b0f2b" opacity="0.7">🤍</text>
+          <path d="M8 3 Q14 2 18 5 Q14 8 8 7 Q5 5 8 3Z" fill="#c9a85c" opacity="0.5"/>
+          <path d="M3 8 Q2 14 5 18 Q8 14 7 8 Q5 5 3 8Z" fill="#c9a85c" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="corner corner-br" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4 Q4 40 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M4 4 Q40 4 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M12 4 Q12 30 40 30" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <path d="M4 12 Q30 12 30 40" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <text x="6" y="14" font-size="9" fill="#6b0f2b" opacity="0.7">🤍</text>
+          <path d="M8 3 Q14 2 18 5 Q14 8 8 7 Q5 5 8 3Z" fill="#c9a85c" opacity="0.5"/>
+          <path d="M3 8 Q2 14 5 18 Q8 14 7 8 Q5 5 3 8Z" fill="#c9a85c" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <p class="letter-date">21 de Abril de 2026</p>
+
+      <div class="letter-body">
+        <span class="saludo">Mi amor, Paola Seijas,</span>
+
+        <p>
+          Hoy se cumplen seis meses desde que comenzamos esta historia que, sin duda alguna, es la más
+          bonita que ha escrito mi corazón. Seis meses que, para quien los mira desde afuera, podrían
+          sonar a poco tiempo; pero para nosotros representan una eternidad de momentos únicos, de miradas
+          cómplices, de risas que duran horas, de conversaciones que se estiran hasta la madrugada y donde
+          ninguno quiere ser el primero en decir adiós.
+        </p>
+
+        <p>
+          Desde que llegaste a mi vida, <span class="hl-wine">todo cambió</span>. No fue un cambio repentino
+          ni brusco, sino algo más parecido al amanecer: suave, gradual, pero completamente transformador.
+          Poco a poco fuiste iluminando cada rincón de mi mundo, y yo —<strong>Cristhian Rodriguez</strong>—
+          que creía conocer lo que era querer a alguien, tuve que aprenderlo todo de nuevo contigo.
+        </p>
+
+        <p>
+          En estos seis meses hemos construido algo que muy pocas parejas logran en años:
+          <span class="hl-wine">confianza absoluta</span>. Esa clase de confianza donde no existen máscaras,
+          donde lo que sientes es exactamente lo que dices, y lo que dices es exactamente lo que haces.
+          Hemos llegado a ese punto tan especial donde las palabras salen solas, sin filtros, sin miedo,
+          porque nos conocemos de una manera que ninguno de los dos pudo haber anticipado.
+        </p>
+
+        <p>
+          Y no solo confianza, Paola. Hemos construido un <span class="hl-rose">amor profundo y genuino</span>.
+          El amor que no vive en las redes sociales ni en los gestos grandilocuentes, sino en lo pequeño:
+          en el «ya llegué» que me mandas para que yo no me preocupe, en el buenos días que me das antes
+          de que el mundo despierte, en ese «te extraño» que me llega al alma cada vez que estamos lejos.
+        </p>
+
+        <p>
+          La gente que nos ve dice que parecemos <strong>marido y mujer</strong>, y no se equivocan.
+          Sin haberlo planeado ni forzado jamás, nos convertimos en compañeros de vida. Nos apoyamos
+          como pilares el uno del otro, nos hacemos reír como niños y hablamos de todo como si el mundo
+          entero nos perteneciera. Eso, mi amor, no se aprende ni se compra.
+          Eso simplemente <em>sucede</em> cuando la persona correcta aparece en el momento preciso.
+        </p>
+      </div>
+    </article>
+
+    <!-- Page break ornament -->
+    <div class="page-break-deco" aria-hidden="true">
+      <div class="pb-line"></div>
+      <div class="pb-hearts">🤍 🤍 🤍</div>
+      <div class="pb-line"></div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         CARTA — PÁGINA 2
+    ══════════════════════════════════ -->
+    <article class="paper-card" id="carta-p2">
+
+      <div class="corner corner-tl" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4 Q4 40 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M4 4 Q40 4 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M12 4 Q12 30 40 30" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <path d="M4 12 Q30 12 30 40" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <text x="6" y="14" font-size="9" fill="#6b0f2b" opacity="0.7">🤍</text>
+          <path d="M8 3 Q14 2 18 5 Q14 8 8 7 Q5 5 8 3Z" fill="#c9a85c" opacity="0.5"/>
+          <path d="M3 8 Q2 14 5 18 Q8 14 7 8 Q5 5 3 8Z" fill="#c9a85c" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="corner corner-tr" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4 Q4 40 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M4 4 Q40 4 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M12 4 Q12 30 40 30" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <path d="M4 12 Q30 12 30 40" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <text x="6" y="14" font-size="9" fill="#6b0f2b" opacity="0.7">🤍</text>
+          <path d="M8 3 Q14 2 18 5 Q14 8 8 7 Q5 5 8 3Z" fill="#c9a85c" opacity="0.5"/>
+          <path d="M3 8 Q2 14 5 18 Q8 14 7 8 Q5 5 3 8Z" fill="#c9a85c" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="corner corner-bl" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4 Q4 40 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M4 4 Q40 4 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M12 4 Q12 30 40 30" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <path d="M4 12 Q30 12 30 40" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <text x="6" y="14" font-size="9" fill="#6b0f2b" opacity="0.7">🤍</text>
+          <path d="M8 3 Q14 2 18 5 Q14 8 8 7 Q5 5 8 3Z" fill="#c9a85c" opacity="0.5"/>
+          <path d="M3 8 Q2 14 5 18 Q8 14 7 8 Q5 5 3 8Z" fill="#c9a85c" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="corner corner-br" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4 Q4 40 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M4 4 Q40 4 40 40" stroke="#c9a85c" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M12 4 Q12 30 40 30" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <path d="M4 12 Q30 12 30 40" stroke="#c4547e" stroke-width="0.7" fill="none" opacity="0.4"/>
+          <text x="6" y="14" font-size="9" fill="#6b0f2b" opacity="0.7">🤍</text>
+          <path d="M8 3 Q14 2 18 5 Q14 8 8 7 Q5 5 8 3Z" fill="#c9a85c" opacity="0.5"/>
+          <path d="M3 8 Q2 14 5 18 Q8 14 7 8 Q5 5 3 8Z" fill="#c9a85c" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <div class="letter-body">
+        <p>
+          Sé que hay algo que nos falta y que ambos sentimos con mucha fuerza:
+          <span class="hl-purple">vivir juntos</span>. Cerrar los ojos con la certeza de que al despertar
+          estarás ahí. Compartir el desayuno antes de que el mundo nos pida cuentas. Cocinar juntos
+          aunque quememos todo y reírnos de eso. Pelearnos por el control del televisor. Dormirse
+          escuchándonos respirar. Eso es lo que viene, Paola, y lo espero con el corazón completamente abierto.
+        </p>
+
+        <p>
+          Pero mientras ese día llega, quiero que sepas que cada momento a tu lado ya es un hogar.
+          No necesito cuatro paredes cuando estás tú. Tu voz es la música de fondo de mi vida.
+          Tu risa es el lugar más seguro al que conozco. Y tu amor —ese amor tan tuyo, tan honesto y tan
+          inmenso— es el refugio al que siempre quiero volver.
+        </p>
+
+        <p>
+          En estos seis meses aprendí que el verdadero amor <strong>no grita, no exige, no compite</strong>.
+          El verdadero amor simplemente <em>está</em>. Y el nuestro está aquí, firme, sólido, creciendo
+          cada día como un árbol que hunde sus raíces cada vez más profundo. No hay tormenta que lo doble,
+          no hay distancia que lo enfríe.
+        </p>
+
+        <p>
+          Gracias, <span class="hl-rose">Paola</span>, por elegirme. Por quedarte. Por ser exactamente quien
+          eres sin pedir disculpas por ello. Gracias por cada mensaje a medianoche, cada llamada larga,
+          cada «te extraño» que me recuerda que esto que tenemos es completamente real y absolutamente
+          extraordinario.
+        </p>
+
+        <p>
+          Hoy, en nuestro sexto mes, solo tengo una certeza absoluta:
+          <strong>no me imagino este camino sin ti</strong>. Y si el universo me diera la oportunidad
+          de comenzar de nuevo, te elegiría a ti en cada versión de mi historia, en cada vida,
+          en cada mundo posible.
+        </p>
+
+        <p>
+          Con todo mi amor, hoy y siempre,
+        </p>
+
+        <p class="letter-sig">
+          Tu Cristhian 🤍
+          <small>21 de Abril, 2026 · Seis meses juntos</small>
+        </p>
+      </div>
+    </article>
+
+    <!-- Page break ornament -->
+    <div class="page-break-deco" aria-hidden="true">
+      <div class="pb-line"></div>
+      <div class="pb-hearts">🤍 🤍 🤍</div>
+      <div class="pb-line"></div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         TIMELINE DE MOMENTOS
+    ══════════════════════════════════ -->
+    <h2 class="moments-title">Nuestros momentos</h2>
+    <p class="moments-sub">Cada mes, un capítulo de la historia más bonita</p>
+
+    <div class="timeline" id="momentos">
+
+      <div class="tl-item left">
+        <div class="tl-content">
+          <span class="tl-date">21 de Octubre, 2025</span>
+          <h3 class="tl-title">El comienzo 🌟</h3>
+          <p class="tl-text">Cuando todo empezó. Dos personas, una chispa, y el inicio de algo que cambiaría nuestras vidas para siempre.</p>
+        </div>
+        <div class="tl-dot"><span>🌟</span></div>
+        <div aria-hidden="true" style="width:calc(50% - 30px)"></div>
+      </div>
+
+      <div class="tl-item right">
+        <div aria-hidden="true" style="width:calc(50% - 30px)"></div>
+        <div class="tl-dot"><span>😂</span></div>
+        <div class="tl-content">
+          <span class="tl-date">Noviembre 2025</span>
+          <h3 class="tl-title">Las primeras risas</h3>
+          <p class="tl-text">Descubrimos que juntos, hasta lo más simple se convierte en un motivo para reír sin parar.</p>
+        </div>
+      </div>
+
+      <div class="tl-item left">
+        <div class="tl-content">
+          <span class="tl-date">Diciembre 2025</span>
+          <h3 class="tl-title">Confianza y Navidad 🎄</h3>
+          <p class="tl-text">La confianza llegó sin forzarla. Las fiestas tomaron otro sabor, otro color contigo presente.</p>
+        </div>
+        <div class="tl-dot"><span>🎄</span></div>
+        <div aria-hidden="true" style="width:calc(50% - 30px)"></div>
+      </div>
+
+      <div class="tl-item right">
+        <div aria-hidden="true" style="width:calc(50% - 30px)"></div>
+        <div class="tl-dot"><span>🌙</span></div>
+        <div class="tl-content">
+          <span class="tl-date">Enero 2026</span>
+          <h3 class="tl-title">Año nuevo, más enamorados</h3>
+          <p class="tl-text">2026 llegó con más amor del que cualquiera de los dos sabía que era posible sentir.</p>
+        </div>
+      </div>
+
+      <div class="tl-item left">
+        <div class="tl-content">
+          <span class="tl-date">Febrero 2026</span>
+          <h3 class="tl-title">Como marido y mujer 💑</h3>
+          <p class="tl-text">La gente ya no lo dice como cumplido, lo dice como una observación: somos un equipo perfecto.</p>
+        </div>
+        <div class="tl-dot"><span>💑</span></div>
+        <div aria-hidden="true" style="width:calc(50% - 30px)"></div>
+      </div>
+
+      <div class="tl-item right">
+        <div aria-hidden="true" style="width:calc(50% - 30px)"></div>
+        <div class="tl-dot"><span>🌸</span></div>
+        <div class="tl-content">
+          <span class="tl-date">Marzo 2026</span>
+          <h3 class="tl-title">Un amor que florece</h3>
+          <p class="tl-text">Cada semana que pasa encuentro una razón nueva para quererte más. Y siempre la encuentro.</p>
+        </div>
+      </div>
+
+      <div class="tl-item left">
+        <div class="tl-content">
+          <span class="tl-date">21 de Abril, 2026</span>
+          <h3 class="tl-title">¡Seis meses! 🎉</h3>
+          <p class="tl-text">Hoy celebramos este capítulo. Y lo mejor, mi amor, todavía está por venir.</p>
+        </div>
+        <div class="tl-dot"><span>🎉</span></div>
+        <div aria-hidden="true" style="width:calc(50% - 30px)"></div>
+      </div>
+
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="bottom-cta">
+      <p>¿Lista para ver todos nuestros momentos en fotos?</p>
+      <a href="gallery.html" class="btn-gallery-float">
+        📸 &nbsp;Ver nuestra galería de fotos
+      </a>
+    </div>
+
+  </div><!-- /content-wrap -->
+
+</body>
+</html>
